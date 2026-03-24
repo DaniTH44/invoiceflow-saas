@@ -1,0 +1,126 @@
+GUÍA RENDER PASO A PASO PARA PRINCIPIANTES
+
+OBJETIVO
+Vas a publicar la app en internet usando Render.
+Necesitas 3 cosas:
+1. una cuenta en GitHub
+2. una cuenta en Render
+3. el proyecto subido a GitHub
+
+--------------------------------------------------
+PARTE 1. CREAR LA BASE DE DATOS POSTGRESQL EN RENDER
+--------------------------------------------------
+
+1. Entra en Render.
+2. Pulsa en New.
+3. Pulsa en Postgres.
+4. Rellena:
+   - Name: invoiceflow-postgres
+   - Region: la misma region que luego usaras para la app
+   - Plan: Free o Starter
+5. Pulsa en Create Database.
+6. Espera a que termine.
+7. Cuando termine, entra en la base de datos.
+8. Busca el apartado Connect.
+9. Copia la URL de conexion:
+   - Internal Database URL (mejor para Render)
+   - External Database URL (sirve para importar el esquema desde tu ordenador)
+
+--------------------------------------------------
+PARTE 2. IMPORTAR EL ESQUEMA SQL
+--------------------------------------------------
+
+OPCION A - DESDE TU ORDENADOR
+1. Abre la carpeta del proyecto.
+2. Ejecuta:
+   - Windows: 2-Importar-Esquema-Render.bat
+   - Mac: 2-Importar-Esquema-Render.command
+3. Pega la DATABASE_URL.
+4. El script creara todas las tablas.
+
+OPCION B - MANUAL
+Si tienes psql instalado, ejecuta:
+psql "TU_DATABASE_URL" -f sql/schema.sql
+
+--------------------------------------------------
+PARTE 3. SUBIR EL PROYECTO A GITHUB
+--------------------------------------------------
+
+1. Crea una cuenta en GitHub si no la tienes.
+2. Pulsa New repository.
+3. Pon un nombre, por ejemplo:
+   invoiceflow-saas
+4. Crea el repositorio.
+5. Sube la carpeta del proyecto completa.
+
+--------------------------------------------------
+PARTE 4. CREAR LA APP EN RENDER
+--------------------------------------------------
+
+1. En Render, pulsa en New.
+2. Pulsa en Blueprint.
+3. Conecta tu cuenta de GitHub.
+4. Elige el repositorio del proyecto.
+5. Render detectara el archivo render.yaml.
+6. Pulsa en Apply.
+
+Esto crea la web app y la conecta con el proyecto.
+
+--------------------------------------------------
+PARTE 5. CONFIGURAR VARIABLES DE ENTORNO
+--------------------------------------------------
+
+En la app web de Render, entra en Environment y añade:
+
+- OPENAI_API_KEY = tu clave OpenAI
+- APP_BASE_URL = la URL publica de Render
+- SUPERADMIN_EMAIL = tu email de administrador global
+- SUPERADMIN_PASSWORD = la contraseña de superadmin
+
+IMPORTANTE
+DATABASE_URL normalmente se conecta sola si Render usa el render.yaml.
+Si no se conecta sola, pegala manualmente.
+
+--------------------------------------------------
+PARTE 6. HACER EL PRIMER DESPLIEGUE
+--------------------------------------------------
+
+1. Pulsa Manual Deploy o espera al deploy automatico.
+2. Cuando termine, abre la URL de la app.
+3. Ya deberias poder:
+   - registrar una empresa
+   - iniciar sesion
+   - subir facturas
+
+--------------------------------------------------
+PARTE 7. SI ALGO FALLA
+--------------------------------------------------
+
+Comprueba esto:
+- la base de datos esta creada
+- el esquema sql ya se importo
+- DATABASE_URL esta bien
+- OPENAI_API_KEY esta puesta
+- APP_BASE_URL tiene la URL real de Render
+- la app en Render no tiene errores en Logs
+
+--------------------------------------------------
+ORDEN MAS FACIL RECOMENDADO
+--------------------------------------------------
+
+1. Crear Postgres en Render
+2. Copiar DATABASE_URL
+3. Importar sql/schema.sql
+4. Subir proyecto a GitHub
+5. Crear Blueprint en Render
+6. Poner variables de entorno
+7. Desplegar
+8. Abrir la app
+
+ARCHIVOS QUE TE AYUDAN
+- render.yaml
+- sql/schema.sql
+- 0-Configurar-InvoiceFlow-SaaS.bat
+- 0-Configurar-InvoiceFlow-SaaS.command
+- 2-Importar-Esquema-Render.bat
+- 2-Importar-Esquema-Render.command
